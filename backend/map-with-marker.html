@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cansat Map with Marker</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+        #map {
+            width: 100%;
+            height: 100vh;
+        }
+        .marker-popup {
+            text-align: center;
+        }
+        .marker-popup h3 {
+            margin: 0 0 5px 0;
+            color: #2c3e50;
+        }
+        .marker-popup p {
+            margin: 2px 0;
+            font-size: 12px;
+            color: #7f8c8d;
+        }
+    </style>
+</head>
+<body>
+    <div id="map"></div>
+
+    <script>
+        // Initialize map at maximum available zoom
+        const MAX_ZOOM = 14; // tileserver-gl dataset maxzoom
+        const map = L.map('map', { zoomControl: true, maxZoom: MAX_ZOOM });
+        map.setView([26.720333, 84.303806], MAX_ZOOM);
+        
+        // Add tile layer from tileserver
+        const tiles = L.tileLayer('http://localhost:8080/styles/basic/{z}/{x}/{y}.png', {
+            maxZoom: MAX_ZOOM,
+            attribution: 'Map data &copy; OpenMapTiles'
+        }).addTo(map);
+        
+        // Create marker
+        let marker = L.marker([26.720333, 84.303806]).addTo(map);
+        let updateCounter = 0;
+        
+        // Create popup content
+        function createPopupContent(lat, lng, alt, timestamp) {
+            return `
+                <div class="marker-popup">
+                    <h3>🚀 Cansat Location</h3>
+                    <p><strong>Lat:</strong> ${lat}</p>
+                    <p><strong>Lng:</strong> ${lng}</p>
+                    <p><strong>Alt:</strong> ${alt}m</p>
+                    <p><strong>Time:</strong> ${timestamp}</p>
+                </div>
+            `;
+        }
+        
+        // Set initial popup
+        marker.bindPopup(createPopupContent(26.720333, 84.303806, 0, new Date().toLocaleTimeString()));
+        
+        // Function to update marker position
+        let firstUpdateDone = false;
+        function updateMarker(lat, lng, alt, timestamp) {
+            const latNum = Number(lat);
+            const lngNum = Number(lng);
+            if (Number.isNaN(latNum) || Number.isNaN(lngNum)) return;
+            const newLatLng = [latNum, lngNum];
+            marker.setLatLng(newLatLng);
+            marker.bindPopup(createPopupContent(latNum.toFixed(6), lngNum.toFixed(6), alt, timestamp));
+            // Keep map stable; only force zoom on the first update
+            if (!firstUpdateDone) {
+              map.setView(newLatLng, MAX_ZOOM, { animate: false });
+              firstUpdateDone = true;
+            } else {
+              map.setView(newLatLng, map.getZoom(), { animate: false });
+            }
+            updateCounter += 1;
+        }
+        
+        // Listen for messages from parent window (if in iframe)
+        window.addEventListener('message', function(event) {
+            if (event.data && event.data.type === 'updateLocation') {
+                const { lat, lng, alt, timestamp } = event.data;
+                updateMarker(lat, lng, alt, timestamp);
+            }
+        });
+        
+        // Also listen for direct function calls
+        window.updateLocation = function(lat, lng, alt, timestamp) {
+            updateMarker(lat, lng, alt, timestamp);
+        };
+        
+        // Expose updateMarker function globally for direct calls
+        window.updateMarker = updateMarker;
+
+        // Fallback: poll backend telemetry directly to keep marker moving even if postMessage fails
+        // Start polling only after map and tiles are ready
+        function startPolling() {
+          setInterval(async () => {
+              try {
+                  const res = await fetch('http://localhost:3000/api/telemetry/current', { cache: 'no-store' });
+                  if (!res.ok) return;
+                  const data = await res.json();
+                  if (data && data.lat && data.lng) {
+                      updateMarker(data.lat, data.lng, data.alt || 0, data.timestamp || new Date().toISOString());
+                  }
+              } catch (e) {
+                  // swallow
+              }
+          }, 2000);
+        }
+        map.whenReady(() => {
+          // Wait until first tile load to avoid blank render
+          tiles.once('load', () => startPolling());
+        });
+    </script>
+</body>
+</html>

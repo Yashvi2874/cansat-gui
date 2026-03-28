@@ -1,0 +1,42 @@
+*{
+    scroll-behavior: smooth;
+}
+
+
+.absolute{
+    width: 100vw;
+    position: absolute;
+    top: 0;
+    z-index: 1;
+    overflow-x: hidden;
+}
+
+.relative{
+    position:relative;
+    padding:0;
+    margin-top:15vh;
+}
+
+Canvas{
+    height: 100%;
+    width: 100vw;
+}
+
+a, input, textarea{
+    cursor: pointer;
+}
+
+@media screen and (max-width: 768px){
+    .relative{
+        margin-top: 15vh;
+    }
+    
+}
+
+@media screen and (max-width: 576px){
+    .relative{
+        margin-top: 13vh;
+    }
+    
+}
+

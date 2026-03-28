@@ -1,0 +1,19 @@
+{
+  "options": {
+    "paths": {
+      "root": ".",
+      "mbtiles": "../frontend/public/assets",
+      "styles": "."
+    }
+  },
+  "data": {
+    "map": {
+      "mbtiles": "map.mbtiles"
+    }
+  },
+  "styles": {
+    "basic": {
+      "style": "basic-style.json"
+    }
+  }
+}

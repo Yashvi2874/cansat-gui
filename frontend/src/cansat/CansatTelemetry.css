@@ -1,0 +1,507 @@
+@font-face {
+  font-family: "nulshock bd";
+  src: url("/assets/fonts/nulshock bd.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "Marcellus";
+  src: url("/assets/fonts/marcellus/Marcellus-Regular.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
+
+.dashboard h1,
+.dashboard h2 {
+  text-align: center;
+  font-family: "Marcellus", Arial, sans-serif;
+}
+
+.project-title {
+  font-family: "nulshock bd", Arial, sans-serif !important;
+  text-align: center;
+}
+
+/* Center-align the graph headings */
+.inertial-box h2,
+.gyro-box h2 {
+  text-align: center;
+  margin: 5px;
+  color: #5ce1e6;
+  font-family: "Marcellus", Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box; /* Ensures padding and borders are included in width/height */
+  overflow: hidden;
+  font-family: "Marcellus", Arial, sans-serif;
+}
+
+.cansat-page {
+  position: relative;
+  margin-top: 20vh;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Dashboard Layout */
+.dashboard {
+  margin: 10px;
+  padding: 20px;
+}
+
+.dashboard-header {
+  display: grid;
+  place-items: center;
+  margin-bottom: -10px;
+  width: 48.8vw;
+}
+
+.project-title {
+  font-family: "nulshock bd", Arial, sans-serif;
+  font-size: 25px;
+  color: white;
+  margin-top: 0px;
+  margin-bottom: 10px;
+  z-index: 2 !important;
+}
+
+.team-id2 {
+  margin: -5px 0 !important;
+  /* margin-bottom: -5px !important; */
+  color: white;
+  font-size: 20px;
+  font-family: "Marcellus", Arial, sans-serif;
+}
+
+.timestamp {
+  text-align: center;
+  margin: 15px 0px;
+  padding: 5px;
+  color: #5ce1e6;
+  background-color: #252424;
+  font-size: 20px;
+  border-radius: 10px;
+  border: 1.5px solid #5ce1e6;
+  width: 50%;
+  font-family: "Marcellus", Arial, sans-serif;
+}
+
+.telemetryLog {
+  background-color: #252424;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  padding: 8px 20px;
+  cursor: pointer;
+  font-size: 18px;
+  font-weight: 500;
+  margin-top: 10px;
+  width: 28%;
+  height: 120%;
+  margin-bottom: 10px;
+  border: 1.5px solid #5ce1e6;
+}
+
+.timer-controls {
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-content: center;
+  gap: 10px;
+  border: 1.5px solid #5ce1e6;
+  background-color: #252424;
+  font-size: 20px;
+  border-radius: 10px;
+  margin: 10px 0px;
+  padding: 5px;
+  width: 50%;
+}
+
+/* Section Styling */
+.dashboard-main {
+  margin: 15px -40px;
+  display: flex;
+  grid-template-columns: 1fr 2fr 1fr;
+}
+
+.left-section,
+.middle-section,
+.right-section {
+  height: 90dvh;
+  padding: 0;
+  margin: 0 !important;
+  display: grid;
+  place-items: center;
+}
+
+.middle-section {
+  width: 66%;
+  height: 94dvh;
+  margin: -30px -20px !important;
+}
+.left-section,
+.right-section {
+  width: 30%;
+}
+
+.left-section {
+  height: 87dvh;
+  margin-top: 13px !important;
+}
+
+.gnss-box {
+  top: 0;
+  row-gap: 0 !important;
+  margin: 0px !important;
+  width: 90%;
+  display: grid;
+  place-items: center;
+  padding: 0 10px;
+  background-color: #201f1f;
+  border: 1.5px solid #5ce1e6;
+  border-radius: 20px;
+  height: 27vh;
+  font-family: "Marcellus", Arial, sans-serif;
+}
+
+.gnss-data {
+  color: white;
+  margin-top: -10px;
+  margin-bottom: 0px;
+  font-size: 16px;
+  text-align: center;
+  width: 90%;
+  font-family: "Marcellus", Arial, sans-serif;
+}
+
+.map-container {
+  display: flex;
+  text-align: left;
+  align-items: center;
+  width: 100%;
+  height: 90%;
+  margin: 0;
+  padding: 0;
+  font-family: "Marcellus", Arial, sans-serif;
+}
+
+.trajectory-container {
+  display: flex;
+  text-align: left;
+  align-items: center;
+  width: 100%;
+  height: 90%;
+  margin: 0;
+  padding: 0;
+  font-family: "Marcellus", Arial, sans-serif;
+}
+
+.map {
+  row-gap: 0;
+  display: grid;
+  margin: 0 10px 10px 10px;
+  border: 1.5px solid;
+  border-radius: 10px;
+  overflow: hidden;
+  width: 100%;
+  height: 120px;
+  font-family: "Marcellus", Arial, sans-serif;
+}
+
+/* Add styles for the 3D chart container */
+.map-container .echarts-for-react {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.gps {
+  color: #5ce1e6;
+  height: fit-content;
+  margin: 0;
+  font-size: 12px;
+  text-align: left;
+  font-family: "Marcellus", Arial, sans-serif;
+}
+
+h2 {
+  margin: 5px !important;
+  color: #5ce1e6;
+  font-family: "Marcellus", Arial, sans-serif;
+  text-align: center;
+}
+
+p {
+  margin: 0;
+  font-family: "Marcellus", Arial, sans-serif;
+}
+
+.command-grid {
+  margin: 20px;
+  padding: 5px;
+  display: grid;
+  place-items: center;
+  background-color: #201f1f;
+  border: 1.5px solid #5ce1e6;
+  border-radius: 20px;
+  width: 90%;
+  font-family: "Marcellus", Arial, sans-serif;
+  height: auto; /* Allow flexible height */
+}
+
+.commands-box,
+.recent-commands,
+.packet-count-box {
+  display: grid;
+  place-items: center;
+  width: 90%;
+  font-family: "Marcellus", Arial, sans-serif;
+  margin: 5px 0; /* Add spacing between cards */
+}
+
+.recent-command {
+  font-size: 16px;
+  color: #7ed957;
+  border: 1.5px solid black;
+  background-color: #3a3838;
+  border-radius: 10px;
+  padding: 8px;
+  width: 100%;
+  font-family: "Marcellus", Arial, sans-serif;
+}
+
+.commands,
+.packet-count {
+  font-size: 16px;
+  width: 100%;
+  padding: 8px 25px;
+  margin: 2px;
+  border: 1.5px solid black;
+  color: white;
+  background-color: #3a3838;
+  border-radius: 10px;
+  text-align: center;
+  font-family: "Marcellus", Arial, sans-serif;
+}
+
+.commands {
+  cursor: pointer;
+  width: 100%;
+  font-weight: 500;
+}
+
+.commands:hover {
+  color: rgb(222, 220, 220);
+  background-color: #2f2e2e;
+}
+
+.inertial-gyro {
+  margin-top: -40px !important;
+  margin-bottom: 0px;
+  opacity: 1 !important;
+  visibility: visible !important;
+  display: grid;
+  place-items: center;
+  background-color: #201f1f;
+  border: 1.5px solid #5ce1e6;
+  border-radius: 20px;
+  color: white;
+  width: 97%;
+  height: 110% !important; /* Increased height */
+  font-family: "Marcellus", Arial, sans-serif;
+}
+
+.physical-quantities {
+  margin-top: -10px;
+  margin-bottom: 0px;
+  opacity: 1 !important;
+  visibility: visible !important;
+  display: grid;
+  place-items: center;
+  background-color: #201f1f;
+  border: 1.5px solid #5ce1e6;
+  border-radius: 20px;
+  color: white;
+  width: 97%; /* Increased from 97% to 98% */
+  height: 90%;
+  font-family: "Marcellus", Arial, sans-serif;
+}
+
+.alt-temp-pressure {
+  display: flex;
+  margin: -20px 0 !important;
+  width: 100%;
+  font-family: "Marcellus", Arial, sans-serif;
+}
+
+.altitude-box {
+  width: 33%; /* Adjusted from 31% to better distribute space */
+  height: 269px !important;
+  font-size: 16px;
+  margin-top: 10px;
+  margin-bottom: -60px;
+  margin-left: 0px;
+  text-align: center;
+  font-family: "Marcellus", Arial, sans-serif;
+}
+
+.temperature-box,
+.pressure-box {
+  width: 33%; /* Adjusted from 31% to better distribute space */
+  height: 269px !important;
+  font-size: 16px;
+  margin-top: 10px;
+  margin-bottom: -60px !important;
+  margin-left: 0px;
+  text-align: center;
+  font-family: "Marcellus", Arial, sans-serif;
+}
+
+.voltage {
+  margin-top: 0px !important;
+  padding: 5px;
+  margin: 0;
+  margin-bottom: 0px;
+  border: 1.5px solid black;
+  color: white;
+  background-color: #3a3838;
+  border-radius: 10px;
+  text-align: center;
+  width: 40%;
+  font-size: 16px;
+  font-family: "Marcellus", Arial, sans-serif;
+  z-index: -1 !important;
+}
+
+.inertial-data-graph {
+  width: 100%;
+  height: 200px; /* Adjust the height as needed */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-family: "Marcellus", Arial, sans-serif;
+}
+
+/* Add styles for the Line graph */
+.inertial-data-graph canvas,
+.altitude-box canvas,
+.temperature-box canvas,
+.pressure-box canvas {
+  width: 100% !important;
+  height: 78% !important;
+}
+
+.gyro-box canvas {
+  width: 100% !important;
+  height: 75% !important;
+}
+
+.gyro-additional-data {
+  background-color: #2a2a2a;
+  border: 1px solid #5ce1e6;
+  border-radius: 10px;
+  padding: 15px;
+  margin-top: 15px;
+  color: white;
+  font-family: "'Marcellus', Arial, sans-serif";
+}
+
+.gyro-additional-data h3 {
+  text-align: center;
+  margin: 0 0 10px 0;
+  color: #5ce1e6;
+}
+
+.gyro-additional-data > div {
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap;
+}
+
+.gyro-additional-data > div > div {
+  text-align: center;
+  margin: 5px;
+}
+
+.gyro-additional-data p:first-child {
+  margin: 0 0 5px 0;
+  font-size: 14px;
+}
+
+.gyro-additional-data p:last-child {
+  margin: 0;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.download-chart-btn {
+  background-color: #27282800;
+  color: #fdfbfb;
+  border: none;
+  border-radius: 50%;
+  width: 0px;
+  height: 30px;
+  font-size: 16px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s;
+  font-family: "Marcellus", Arial, sans-serif;
+  position: relative;
+  margin-right: 10px;
+}
+
+.download-chart-btn:hover {
+  cursor: pointer;
+}
+
+.download-chart-btn:hover::after {
+  content: "Download chart";
+  position: absolute;
+  top: -30px;
+  right: 0;
+  background-color: #333;
+  color: white;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  white-space: nowrap;
+  z-index: 100;
+}
+
+.download-charts-box {
+  background-color: #201f1f;
+  border: 1.5px solid #5ce1e6;
+  border-radius: 10px;
+  padding: 15px;
+  margin-top: 20px;
+  text-align: center;
+  font-family: "Marcellus", Arial, sans-serif;
+}
+
+.download-charts-box h2 {
+  color: #5ce1e6;
+  margin-top: 0;
+  margin-bottom: 15px;
+  font-family: "Marcellus", Arial, sans-serif;
+  text-align: center;
+}
+
+.download-charts-box button {
+  background-color: #5ce1e6;
+  color: #000;
+  border: none;
+  border-radius: 5px;
+  padding: 10px 20px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+  font-family: "Marcellus", Arial, sans-serif;
+}
+
+.download-charts-box button:hover {
+  background-color: #49bec2;
+}

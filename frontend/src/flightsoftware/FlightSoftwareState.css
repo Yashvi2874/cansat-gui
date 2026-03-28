@@ -1,0 +1,41 @@
+.flight-software-state{
+  margin-top: 30px !important;
+  margin-bottom: 10px !important;
+  margin: 20px;
+  padding: 10px;
+  display:grid;
+  place-items: center;
+  background-color: #201f1f;
+  border: 1.5px solid #5ce1e6;
+  border-radius: 20px;
+  width: 90%;
+}
+
+.flight-software-state h2 {
+  color: #5ce1e6;
+  margin-bottom: 0px;
+}
+
+.flight-software-state button {
+  font-size: 16px;
+  width: 90%;
+  padding: 8px;
+  margin: 5px;
+  border: 1.5px solid black;
+  color: white;
+  background-color: #3a3838;
+  border-radius: 10px;
+  text-align: center;
+}
+
+.flight-software-state button:hover {
+  cursor: pointer;
+}
+
+.flight-software-state button.active {
+  background-color: #5ce1e6; /* Green background for active state */
+  color: #000; /* Black text for better contrast */
+  border: 1px solid #000; /* Green border */
+  box-shadow: 0 0 2px #5ce1e6; /* Green glow effect */
+  font-weight: bold;
+}
