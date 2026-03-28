@@ -6,9 +6,9 @@ The system receives live telemetry from the CanSat payload over LoRa, visualizes
 
 ---
 
-![Dashboard](readme_imgs/1st-display.png)
-
-![CanSat Model](readme_imgs/cansat.png)
+| CanSat Telemetry Dashboard | Homepage |
+|-----------|-------------|
+| ![CanSat Model](readme_imgs/Cansat.png) | ![Dashboard](readme_imgs/1st-display.png) |
 
 ---
 
